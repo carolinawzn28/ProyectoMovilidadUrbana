@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasajero - Movilidad Urbana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo-container">
+                    <i data-lucide="bus" class="logo-icon"></i>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" title="Inicio">
+                        <i data-lucide="home"></i>
+                    </a>
+                    
+                    <a href="../Mapa/Mapa.html" class="nav-item" title="Mapa">
+                        <i data-lucide="map"></i>
+                    </a>
+                    
+                    <a href="../Rutas/rutas.html" class="nav-item" title="Rutas">
+                        <i data-lucide="git-merge"></i>
+                    </a>
+                    
+                    <a href="../Horario/horario.html" class="nav-item" title="Horarios">
+                        <i data-lucide="clock"></i>
+                    </a>
+                    
+                    <a href="../Planificador/planificador.html" class="nav-item" title="Planificador">
+                        <i data-lucide="navigation"></i>
+                    </a>
+                    
+                    <a href="../Favoritos/favoritos.html" class="nav-item" title="Favoritos">
+                        <i data-lucide="star"></i>
+                    </a>
+                    
+                    <a href="../Reportes/reportes.html" class="nav-item" title="Reportar">
+                        <i data-lucide="alert-circle"></i>
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="sidebar-bottom">
+                <button class="nav-item" id="logoutBtn" title="Cerrar Sesión"><i data-lucide="log-out"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h1>Panel Principal</h1>
+                    <div class="header-welcome-group">
+                        <span class="welcome-top-text">¡Bienvenido de vuelta,</span>
+                        <h2 class="welcome-user-heading">Jesús Alfonso!</h2>
+                    </div>
+                </div>
+               
+                <div class="topbar-right">
+                    <div class="theme-toggle" id="themeToggleBtn">
+                        <span class="toggle-mode dark-label"><i data-lucide="moon"></i></span>
+                        <span class="toggle-mode light-label active"><i data-lucide="sun"></i> Light</span>
+                    </div>
+                    
+                    <div class="notification-wrapper" id="notificationMenuWrapper">
+                        <button class="icon-circle-btn" id="bellBtn">
+                            <i data-lucide="bell"></i>
+                            <span class="bell-badge">4</span>
+                        </button>
+                        <div class="dropdown-menu notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">Notificaciones Recientes</div>
+                            <div class="dropdown-item success">La Línea L1 se encuentra operando sin demoras.</div>
+                            <div class="dropdown-item warning">Alerta: Línea L2 presenta un retraso menor.</div>
+                            <div class="dropdown-item danger">Actualización de mapas completada con éxito.</div>
+                        </div>
+                    </div>
+
+                    <div class="profile-wrapper" id="profileMenuWrapper">
+                        <div class="profile-trigger" id="profileBtn">
+                            <div class="profile-info-text">
+                                <span class="profile-name">Jesús Alfonso</span>
+                                <span class="profile-role">Pasajero</span>
+                            </div>
+                            <div class="avatar">JA</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="search-wrapper">
+                <div class="search-bar-pill">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Buscar...">
+                </div>
+            </section>
+
+            <div class="section-meta">
+                <h3>Rutas Recomendadas</h3>
+                <a href="../Rutas/rutas.html" class="view-all-link">Ver todas</a>
+            </div>
+
+            <div class="routes-grid-list">
+                
+                <div class="route-card-item event-block event-lime" role="button">
+                    <div class="route-card-body">
+                        <span class="route-title-text">Alamos Country Paseo Alameda</span>
+                        <p><i data-lucide="map-pin"></i> Curaroza → Aculanteda · 17:00</p>
+                    </div>
+                    <span class="status-pill success">A tiempo</span>
+                </div>
+
+                <div class="route-card-item event-block event-purple" role="button">
+                    <div class="route-card-body">
+                        <span class="route-title-text">Libertad Zaragoza</span>
+                        <p><i data-lucide="map-pin"></i> Zaragoza → San/iargoza · 12:00</p>
+                    </div>
+                    <span class="status-pill warning">Retraso</span>
+                </div>
+
+                <div class="route-card-item event-block event-slate" role="button">
+                    <div class="route-card-body">
+                        <span class="route-title-text">Malvinas Zaragoza</span>
+                        <p><i data-lucide="map-pin"></i> Zaragoza → Malvinas · 18:30</p>
+                    </div>
+                    <span class="status-pill danger">No Disponible</span>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="inicio.js"></script>
+</body>
+</html>
