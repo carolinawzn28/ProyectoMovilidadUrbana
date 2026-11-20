@@ -1,4 +1,4 @@
-// CONFIGURACIÓN DE RUTAS Y COORDENADAS
+
 const LOS_MOCHIS_COORD = [25.7911, -108.9867];
 
 const ROUTES_DATA = [
@@ -10,7 +10,7 @@ const ROUTES_DATA = [
         time: '45 min',
         status: 'En ruta',
         path: [
-            [25.7911, -108.9867], // Centro
+            [25.7911, -108.9867], 
             [25.7890, -108.9920], // Mercado Independencia
             [25.7750, -108.9780], // Hospital General
             [25.7541, -109.0502]  // Aeropuerto
@@ -61,7 +61,6 @@ const ROUTES_DATA = [
     }
 ];
 
-// INICIALIZACIÓN DEL MAPA
 let map = L.map('map', { zoomControl: false }).setView(LOS_MOCHIS_COORD, 14);
 
 // CAPAS DE MAPA (TILES)
