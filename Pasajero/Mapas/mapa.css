@@ -1,0 +1,489 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-app: #d4d0e8;
+    --bg-sidebar: #1e1535;
+    --bg-sidebar-active: rgba(167, 139, 250, 0.3);
+    --bg-card: rgba(255, 255, 255, 0.75);
+    --bg-card-hover: rgba(255, 255, 255, 0.9);
+    --bg-dropdown: #ffffff;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    
+    --primary-purple: #7c6fcd;
+    --accent-green: #4ade80;
+    --accent-orange: #f59e0b;
+    --accent-blue: #60a5fa;
+    --accent-danger: #f56565;
+    
+    --bg-pill-dark: #1d1a30;
+    --border-color: rgba(29, 26, 48, 0.1);
+    --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.05);
+    --glass-blur: blur(12px);
+    --font-family: 'Nunito', sans-serif;
+}
+
+body.dark-mode {
+    --bg-app: #121020;
+    --bg-card: rgba(30, 27, 55, 0.75);
+    --bg-card-hover: rgba(38, 34, 68, 0.9);
+    --bg-dropdown: #1e1b37;
+    --text-main: #f7fafc;
+    --text-muted: #a0aec0;
+    --border-color: rgba(240, 239, 246, 0.1);
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR STYLES (En espejo con Dashboard) */
+.sidebar {
+    width: 80px;
+    background-color: var(--bg-sidebar);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.sidebar-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+}
+
+.logo-container {
+    width: 55px;
+    height: 55px;
+    background-color: #6d28d9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon {
+    width: 26px !important;
+    height: 26px !important;
+    color: #ffffff !important;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    align-items: center;
+}
+
+.nav-item {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav-item i {
+    width: 22px;
+    height: 22px;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background-color: var(--bg-sidebar-active);
+    color: #ffffff !important;
+}
+
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* MAIN CONTENT AREA */
+.main-content {
+    margin-left: 80px;
+    flex: 1;
+    padding: 32px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: calc(100% - 80px);
+}
+
+/* TOPBAR STYLES */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: transparent;
+    padding: 10px 0;
+    transition: all 0.3s ease;
+}
+
+/* El Dark Mode afecta el topbar completo con su fondo y bordes redondeados */
+body.dark-mode .topbar {
+    background-color: #1e1535;
+    padding: 16px 24px;
+    border-radius: 16px;
+    color: #ffffff;
+}
+
+.topbar-left h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Theme Toggle Pill */
+.theme-toggle {
+    background-color: var(--bg-pill-dark);
+    padding: 4px;
+    border-radius: 30px;
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    gap: 4px;
+    user-select: none;
+}
+
+.toggle-mode {
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #a09cb5;
+}
+
+.toggle-mode.active {
+    background-color: #ffffff;
+    color: #1d1a30;
+}
+
+body.dark-mode .toggle-mode.active {
+    background-color: var(--primary-purple);
+    color: #ffffff;
+}
+
+.icon-circle-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.icon-circle-btn:hover {
+    transform: translateY(-2px);
+    background-color: var(--bg-card-hover);
+}
+
+.icon-circle-btn i {
+    width: 20px;
+    height: 20px;
+}
+
+.bell-badge {
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-danger);
+    border-radius: 50%;
+}
+
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 6px 4px 14px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.profile-trigger:hover {
+    background-color: var(--bg-card-hover);
+    transform: translateY(-2px);
+}
+
+.profile-info-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.profile-name { font-size: 14px; font-weight: 700; }
+.profile-role { font-size: 11px; color: var(--text-muted); }
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #6d28d9;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* DROPDOWN MENU GENERAL STYLES (Control de visualización) */
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background-color: var(--bg-dropdown);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    display: none; /* Mantenidos ocultos por defecto */
+    flex-direction: column;
+    width: 260px;
+    z-index: 1000;
+    overflow: hidden;
+    transform-origin: top right;
+    animation: dropdownShow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Clase clave inyectada por JS para abrirlos */
+.dropdown-menu.show {
+    display: flex;
+}
+
+@keyframes dropdownShow {
+    from { opacity: 0; transform: scale(0.95) translateY(-5px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Notification Dropdown Customizations */
+.notification-dropdown {
+    width: 300px;
+}
+
+.dropdown-header {
+    padding: 14px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.dropdown-item {
+    padding: 12px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+    color: var(--text-main);
+}
+
+.dropdown-item .item-icon {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.dropdown-item.warning { border-left: 4px solid var(--accent-yellow); }
+.dropdown-item.warning .item-icon { color: var(--accent-yellow); }
+.dropdown-item.danger { border-left: 4px solid var(--accent-danger); }
+.dropdown-item.danger .item-icon { color: var(--accent-danger); }
+.dropdown-item.success { border-left: 4px solid var(--accent-green); }
+.dropdown-item.success .item-icon { color: var(--accent-green); }
+
+/* Profile Dropdown Customizations */
+.dropdown-user-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-user-info strong {
+    font-size: 15px;
+    color: var(--text-main);
+}
+
+.dropdown-user-info span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.dropdown-menu hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.dropdown-link {
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-link:hover {
+    background-color: rgba(124, 111, 205, 0.08);
+}
+
+.dropdown-link i {
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+}
+
+.text-danger { color: var(--accent-danger) !important; }
+.text-danger i { color: var(--accent-danger) !important; }
+
+/* MAP INTERACTIVE AREA */
+.map-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 25px;
+    flex: 1;
+    min-height: 500px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.map-card { padding: 0; position: relative; }
+#map { height: 100%; width: 100%; z-index: 1; border-radius: 20px; }
+
+.map-controls { position: absolute; top: 20px; right: 20px; z-index: 1000; display: flex; gap: 10px; }
+.control-btn { background: #ffffff; border: none; padding: 10px 15px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.1); color: #1d1a30; }
+
+/* PANEL DERECHO RUTAS */
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.panel-header h2 { font-size: 18px; font-weight: 800; }
+.dropdown { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.routes-list { flex: 1; overflow-y: auto; }
+.route-item { display: flex; align-items: center; gap: 15px; padding: 12px; border-radius: 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; background: rgba(255,255,255,0.4); }
+.route-item:hover { background: rgba(124, 111, 205, 0.1); }
+.route-badge { width: 35px; height: 35px; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; }
+.route-info { flex: 1; }
+.route-name { display: block; font-weight: 700; font-size: 14px; }
+.route-meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 10px; }
+.status-badge { font-size: 10px; font-weight: 800; color: #4ade80; background: rgba(74, 222, 128, 0.1); padding: 4px 8px; border-radius: 20px; }
+
+.legend-box { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color); }
+.legend-item { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.line { width: 20px; height: 3px; display: inline-block; }
+.line.purple { background: var(--primary-purple); }
+.dot-white { width: 10px; height: 10px; background: white; border: 2px solid var(--primary-purple); border-radius: 50%; display: inline-block; }
+
+/* Marcadores Leaflet Emojis */
+.bus-marker { font-size: 24px; text-align: center; }
+
+@media (max-width: 1024px) {
+    .map-layout { grid-template-columns: 1fr; }
+    .routes-panel { height: 350px; }
+}
+/* ========================================================
+   ESTILOS GENERALES: DROPDOWNS Y TOPBAR DARK MODE
+   ======================================================== */
+
+/* Esconde los menús por defecto */
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background-color: var(--bg-dropdown, #ffffff);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    display: none; 
+    flex-direction: column;
+    width: 260px;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* Muestra el menú cuando JavaScript le pone la clase .show */
+.dropdown-menu.show {
+    display: flex !important;
+}
+
+/* Modificación completa para el Topbar en Modo Oscuro */
+body.dark-mode .topbar {
+    background-color: #1e1535 !important;
+    padding: 16px 24px !important;
+    border-radius: 16px !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .toggle-mode.active {
+    background-color: var(--accent-purple, #7c6fcd) !important;
+    color: #ffffff !important;
+}
