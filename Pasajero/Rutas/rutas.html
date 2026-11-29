@@ -2,184 +2,137 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de Rutas - Movilidad Urbana</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#262240">
+    <title>Rutas · Movilidad Urbana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="rutas.css">
+    <link rel="stylesheet" href="../pasajero-theme.css">
 </head>
-<body>
+<body data-page="rutas">
     <div class="app-container">
-        <aside class="sidebar">
-            <div class="sidebar-top">
-                <div class="logo-container">
-                    <i data-lucide="bus" class="logo-icon"></i>
-                </div>
-                <nav class="nav-menu">
-                    <a href="../Inicio/inicio.html" class="nav-item " title="Inicio">
-                        <i data-lucide="home"></i>
-                    </a>
-                    
-                    <a href="../Mapa/Mapa.html" class="nav-item" title="Mapa">
-                        <i data-lucide="map"></i>
-                    </a>
-                    
-                    <a href="#" class="nav-item active" title="Rutas">
-                        <i data-lucide="git-merge"></i>
-                    </a>
-                    
-                    <a href="../Horario/horario.html" class="nav-item" title="Horarios">
-                        <i data-lucide="clock"></i>
-                    </a>
-                    
-                    <a href="../Planificador/planificador.html" class="nav-item" title="Planificador">
-                        <i data-lucide="navigation"></i>
-                    </a>
-                    
-                    <a href="../Favoritos/favoritos.html" class="nav-item" title="Favoritos">
-                        <i data-lucide="star"></i>
-                    </a>
-                    
-                    <a href="../Reportes/reportes.html" class="nav-item" title="Reportar">
-                        <i data-lucide="alert-circle"></i>
-                    </a>
-                </nav>
+        <aside class="sidebar" aria-label="Navegación de pasajero">
+            <div class="sidebar-brand">
+                <a href="../Inicio/inicio.html" class="logo-container" aria-label="Movilidad Urbana · Inicio"><i data-lucide="bus"></i></a>
+                <a href="../Inicio/inicio.html" class="brand-text"><strong>Movilidad</strong><small>Urbana · Pasajero</small></a>
             </div>
+
+            <nav class="nav-menu">
+                <span class="sidebar-section-label">Muévete</span>
+                <a href="../Inicio/inicio.html" class="nav-item">
+                    <i data-lucide="home"></i><span class="nav-label">Inicio</span>
+                </a>
+                <a href="../Mapa/Mapa.html" class="nav-item">
+                    <i data-lucide="map"></i><span class="nav-label">Mapa</span>
+                </a>
+                <a href="../Planificador/planificador.html" class="nav-item">
+                    <i data-lucide="navigation"></i><span class="nav-label">Planificador</span>
+                </a>
+                <a href="../Rutas/rutas.html" class="nav-item active" aria-current="page">
+                    <i data-lucide="git-merge"></i><span class="nav-label">Rutas</span>
+                </a>
+                <a href="../Horario/horario.html" class="nav-item">
+                    <i data-lucide="clock"></i><span class="nav-label">Horarios</span>
+                </a>
+                <span class="sidebar-section-label" style="margin-top:10px">Lo mío</span>
+                <a href="../Favoritos/favoritos.html" class="nav-item">
+                    <i data-lucide="star"></i><span class="nav-label">Favoritos</span><span class="nav-count" data-count="favs"></span>
+                </a>
+                <a href="../Reportes/reportes.html" class="nav-item">
+                    <i data-lucide="alert-circle"></i><span class="nav-label">Reportar</span><span class="nav-count" data-count="reportes"></span>
+                </a>
+            </nav>
+
+            <div>
+                <span class="sidebar-section-label">Mis líneas</span>
+                <div class="sidebar-lines" id="sidebarLines" style="margin-top:10px"></div>
+            </div>
+
             <div class="sidebar-bottom">
-                
-                <button class="nav-item logout-btn" title="Cerrar Sesión"><i data-lucide="log-out"></i></button>
+                <button type="button" class="nav-item" data-logout>
+                    <i data-lucide="log-out"></i><span class="nav-label">Cerrar sesión</span>
+                </button>
             </div>
         </aside>
 
         <main class="main-content">
+            <span class="context-pill"><span class="pulse-dot"></span> Los Mochis, Sin.</span>
+
             <header class="topbar">
                 <div class="topbar-left">
-                    <h1>Consulta de Rutas</h1>
-                    <p class="subtitle" id="routesCountSubtitle">5 rutas registradas</p>
+                    <h1 class="page-title">Rutas de Los Mochis</h1>
+                    <p class="page-subtitle"><span id="rutasSubtitle">Cargando rutas…</span></p>
                 </div>
+
                 <div class="topbar-right">
-                    <div class="theme-toggle" id="themeToggleBtn">
+                    <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Cambiar tema claro/oscuro">
+                        <span class="toggle-mode light-label"><i data-lucide="sun"></i></span>
                         <span class="toggle-mode dark-label"><i data-lucide="moon"></i></span>
-                        <span class="toggle-mode light-label active"><i data-lucide="sun"></i> Light</span>
-                    </div>
-                    
-                    <div class="notification-wrapper" id="notificationMenuWrapper">
-                        <button class="icon-circle-btn" id="bellBtn">
+                    </button>
+
+                    <div class="dropdown-wrapper">
+                        <button type="button" class="icon-btn" id="bellBtn" data-dropdown="notificationDropdown" aria-label="Avisos del servicio">
                             <i data-lucide="bell"></i>
-                            <span class="bell-badge"></span>
+                            <span class="bell-badge" id="bellBadge" hidden>0</span>
                         </button>
-                        <div class="dropdown-menu notification-dropdown" id="notificationDropdown">
-                            <div class="dropdown-header">Notificaciones Recientes</div>
-                            <div class="dropdown-item warning">
-                                <i data-lucide="clock" class="item-icon"></i>
-                                <div><strong>Centro:</strong> Retraso de 15 min.</div>
-                            </div>
-                            <div class="dropdown-item danger">
-                                <i data-lucide="alert-triangle" class="item-icon"></i>
-                                <div><strong>Circuito:</strong> Unidad fuera de servicio.</div>
-                            </div>
+                        <div class="dropdown-menu" id="notificationDropdown">
+                            <div class="dropdown-header">Avisos recientes <button type="button" class="link-btn" id="markReadBtn">Marcar como leídos</button></div>
+                            <div id="notificationList"></div>
                         </div>
                     </div>
 
-                    <div class="profile-wrapper" id="profileMenuWrapper">
-                        <div class="profile-trigger" id="profileBtn">
-                            <div class="profile-info-text">
-                                <span class="profile-name">Jesus Alfonso</span>
+                    <div class="dropdown-wrapper">
+                        <button type="button" class="profile-trigger" data-dropdown="profileDropdown" aria-label="Menú de perfil">
+                            <span class="profile-info-text">
+                                <span class="profile-name" data-user-name>Pasajero</span>
                                 <span class="profile-role">Pasajero</span>
+                            </span>
+                            <span class="avatar" data-user-initials>P</span>
+                        </button>
+                        <div class="dropdown-menu" id="profileDropdown">
+                            <div class="dropdown-user">
+                                <strong data-user-name>Pasajero</strong>
+                                <span data-user-email></span>
                             </div>
-                            <div class="avatar">JA</div>
-                        </div>
-                        <div class="dropdown-menu profile-dropdown" id="profileDropdown">
-                            <div class="dropdown-user-info">
-                                <strong>Jesus Alfonso</strong>
-                                <span>jesus.alfonso@movilidadmochis.gob</span>
-                            </div>
-                            <hr>
-                            <a href="#" class="dropdown-link"><i data-lucide="user"></i> Mi Perfil</a>
-                            <a href="#" class="dropdown-link"><i data-lucide="sliders"></i> Configuración</a>
-                            <hr>
-                            <a href="#" class="dropdown-link logout-btn text-danger"><i data-lucide="log-out"></i> Cerrar Sesión</a>
+                            <a href="../Favoritos/favoritos.html" class="dropdown-link"><i data-lucide="star"></i> Mis favoritos</a>
+                            <a href="../Reportes/reportes.html" class="dropdown-link"><i data-lucide="inbox"></i> Mis reportes</a>
+                            <button type="button" class="dropdown-link text-danger" data-logout><i data-lucide="log-out"></i> Cerrar sesión</button>
                         </div>
                     </div>
                 </div>
             </header>
 
-            <section class="quick-stats-grid">
-                <div class="mini-stat-card">
-                    <div class="mini-icon bg-purple"><i data-lucide="route"></i></div>
-                    <div><h3 id="statTotal">5</h3><p>Total Rutas</p></div>
-                </div>
-                <div class="mini-stat-card">
-                    <div class="mini-icon bg-green"><i data-lucide="check-circle"></i></div>
-                    <div><h3 id="statActive">4</h3><p>Rutas Activas</p></div>
-                </div>
-                <div class="mini-stat-card">
-                    <div class="mini-icon bg-red"><i data-lucide="x-circle"></i></div>
-                    <div><h3 id="statInactive">1</h3><p>Rutas Inactivas</p></div>
-                </div>
-                <div class="mini-stat-card">
-                    <div class="mini-icon bg-blue"><i data-lucide="trending-up"></i></div>
-                    <div><h3 id="statPassengers">5,630</h3><p>Pasajeros/Día</p></div>
+            <section class="stats-row" id="statsRow" aria-label="Resumen del servicio"></section>
+
+            <section class="card toolbar" aria-label="Buscar y filtrar rutas">
+                <label class="search-field search-field--flat" for="rutaSearch">
+                    <i data-lucide="search"></i>
+                    <input type="search" id="rutaSearch" placeholder="Busca por línea, parada o colonia…" autocomplete="off">
+                </label>
+                <div class="toolbar-row">
+                    <div class="chips" id="statusChips" role="toolbar" aria-label="Filtrar por estado">
+                        <button type="button" class="chip active" data-status="all">Todas</button>
+                        <button type="button" class="chip" data-status="a-tiempo">A tiempo</button>
+                        <button type="button" class="chip" data-status="retraso">Con retraso</button>
+                        <button type="button" class="chip" data-status="fuera">Fuera de servicio</button>
+                        <button type="button" class="chip" data-status="favs"><i data-lucide="star"></i> Mis favoritas</button>
+                    </div>
+                    <select id="sortSelect" class="select select--inline" aria-label="Ordenar rutas">
+                        <option value="id">Ordenar:  Línea</option>
+                        <option value="tiempo">Ordenar: Menor duración</option>
+                        <option value="frecuencia">Ordenar: Pasa más seguido</option>
+                    </select>
                 </div>
             </section>
 
-            <section class="toolbar-card card">
-                <div class="search-box-wrapper">
-                    <i data-lucide="search" class="search-icon"></i>
-                    <input type="text" id="mainSearchInput" placeholder="Buscar por ruta, colonia o trayecto...">
-                </div>
-                <div class="filters-row">
-                    <select id="statusFilter" class="filter-dropdown">
-                        <option value="all">Todos los Estados</option>
-                        <option value="Activa">Activas</option>
-                        <option value="Inactiva">Inactivas</option>
-                    </select>
-
-                    <select id="durationFilter" class="filter-dropdown">
-                        <option value="all">Cualquier duración</option>
-                        <option value="short">Menos de 30 min</option>
-                        <option value="medium">30-45 min</option>
-                        <option value="long">Más de 45 min</option>
-                    </select>
-
-                    <select id="passengerFilter" class="filter-dropdown">
-                        <option value="all">Todos los Pasajeros</option>
-                        <option value="high">Más de 1,000/día</option>
-                        <option value="mid">Más de 500/día</option>
-                    </select>
-
-                    <button id="clearFiltersBtn" class="btn btn-secondary hide">
-                        <i data-lucide="x"></i> Limpiar
-                    </button>
-                    
-                    <span class="results-counter" id="resultsCounter">Mostrando 5 de 5 rutas</span>
-                </div>
-            </section>
-
-            <section class="card table-card">
-                <div class="table-wrapper">
-                    <table class="custom-table" id="routesTable">
-                        <thead>
-                            <tr>
-                                <th>Ruta</th>
-                                <th>Trayecto</th>
-                                <th>Colonias Atravesadas</th>
-                                <th class="sortable" data-sort="passengers">Pasajeros <i data-lucide="chevrons-up-down" class="sort-ic"></i></th>
-                                <th class="sortable" data-sort="time">Tiempo <i data-lucide="chevrons-up-down" class="sort-ic"></i></th>
-                                <th class="sortable" data-sort="km">Km <i data-lucide="chevrons-up-down" class="sort-ic"></i></th>
-                                <th>Estado</th>
-                                <th class="text-center">Visualizar</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tableBody">
-                            </tbody>
-                    </table>
-                </div>
-            </section>
+            <p class="text-muted" id="resultsCount" aria-live="polite"></p>
+            <div class="cards-grid" id="rutasGrid"></div>
         </main>
     </div>
 
-    <script>lucide.createIcons();</script>
+    <script src="../pasajero-data.js"></script>
+    <script src="../pasajero-core.js"></script>
     <script src="rutas.js"></script>
 </body>
 </html>
