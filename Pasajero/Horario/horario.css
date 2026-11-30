@@ -1,0 +1,35 @@
+/* Pasajero/Horario/horario.css · estilos solo de esta vista */
+
+.schedule-card { --line-color: var(--accent); display: flex; flex-direction: column; gap: 16px; border-left: 5px solid var(--line-color); }
+.schedule-card.is-disabled { opacity: 0.75; }
+.schedule-card__head { display: flex; align-items: center; gap: 14px; }
+.schedule-card__head > div { flex: 1; min-width: 0; }
+.schedule-card__head h3 { font-size: 17px; font-weight: 800; }
+.schedule-card__head p { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+.hora-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.hora-box { background: var(--bg-surface-2); border-radius: var(--r-md); padding: 12px 14px; }
+.hora-box span { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+.hora-box span .lucide { width: 13px; height: 13px; color: var(--line-color); }
+.hora-box strong { display: block; font-size: 18px; font-weight: 800; margin-top: 4px; }
+.hora-box small { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.hora-box.is-next { background: color-mix(in srgb, var(--line-color) 14%, var(--bg-surface)); }
+
+.freq-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.freq-bar { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.freq-bar__track { height: 8px; border-radius: var(--r-pill); background: var(--bg-surface-2); margin: 6px 0 4px; overflow: hidden; }
+.freq-bar__track span { display: block; height: 100%; border-radius: inherit; background: var(--line-color); opacity: 0.4; }
+.freq-bar.is-active { color: var(--text-main); }
+.freq-bar.is-active .freq-bar__track span { opacity: 1; }
+
+.time-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.time-chip { padding: 5px 10px; border-radius: 8px; background: var(--bg-surface-2); font-size: 12px; font-weight: 800; }
+.time-chip.is-first { background: var(--line-color); color: #fff; }
+.label-sm { font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; display: block; }
+
+.stop-panel { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 14px; }
+
+@media (max-width: 860px) {
+    .hora-grid { grid-template-columns: repeat(2, 1fr); }
+    .stop-panel { position: static; }
+}
