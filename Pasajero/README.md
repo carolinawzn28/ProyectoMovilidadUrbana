@@ -1,35 +1,50 @@
-# Módulo Pasajero · Movilidad Urbana
+# Movilidad Urbana · Módulo Pasajero
 
-Pasajero/
-├── pasajero-theme.css   ← variables (:root / dark-mode) y componentes compartidos
-├── pasajero-core.js     ← tema, menús, avisos, logout, toasts, Favoritos (localStorage), horarios, geolocalización
-├── pasajero-data.js     ← datos simulados + PasajeroAPI (fetch a ../../backend/api/*.php)
-├── Inicio/        inicio.html · inicio.css · inicio.js
-├── Mapa/          Mapa.html · mapa.css · mapa.js   (Leaflet)
-├── Planificador/  planificador.html · planificador.css · planificador.js
-├── Rutas/         rutas.html · rutas.js
-├── Horario/       horario.html · horario.css · horario.js
-├── Favoritos/     favoritos.html · favoritos.js
-└── Reportes/      reportes.html · reportes.css · reportes.js
+**Movilidad Urbana** es una aplicación web desarrollada como proyecto integrador de **Metodologías Ágiles de Desarrollo de Software**, enfocada en mejorar la experiencia de los usuarios del transporte público en **Los Mochis, Sinaloa**.
 
-Orden de scripts en cada vista: pasajero-data.js → pasajero-core.js → <vista>.js
+## Problemática y objetivo
 
-## Conectar el backend
-En pasajero-data.js cambia `useMock: true` → `false` y crea:
-GET  backend/api/rutas.php · paradas.php · unidades.php · avisos.php · tipos-reporte.php
-POST backend/api/reportes.php   (JSON: tipo, linea, parada, fechaHora, unidad, descripcion, seguimiento → { folio })
-Cada GET debe devolver el mismo formato que los arreglos MOCK.
+- **Problema:** Los pasajeros del transporte público urbano suelen carecer de información centralizada y accesible sobre los recorridos exactos de las líneas, paradas cercanas, frecuencias por horario y opciones de transbordo, lo que genera tiempos de espera innecesarios e incertidumbre en sus traslados diarios.
+- **Usuario principal:** Pasajeros habituales y ocasionales del transporte público urbano en Los Mochis.
+- **Objetivo:** Brindar una herramienta web intuitiva y responsiva que permita consultar rutas, visualizar paradas y unidades en el mapa, planificar viajes entre distintos puntos de la ciudad y reportar incidencias del servicio.
 
-## Parámetros de URL entre vistas
-Mapa.html?ruta=L2 | ?parada=P03 · planificador.html?origen=P01&destino=P08
-rutas.html?ruta=L1 | ?q=toledo · horario.html?ruta=L2 | ?parada=P03
-favoritos.html?tab=paradas · reportes.html?ruta=L2
+## Alcance funcional del módulo
 
-## Login de pasajeros (Login/login.html)
-- Todas las vistas redirigen a ../Login/login.html si no hay sesión (y regresan a la vista pedida con ?next=).
-- Cuenta demo: pasajero@movilidad.mx / Pasajero123 (solo en modo simulado).
-- Google: pega tu ID de cliente OAuth en GOOGLE_CLIENT_ID (Login/login.js) y sirve el proyecto por http(s)
-  (no funciona desde file://). Verifica el token en backend/api/auth/google.php.
-- Endpoints: POST backend/api/auth/login.php · registro.php · google.php · recuperar.php
-  Respuesta esperada: { "usuario": { "id", "nombre", "email", "proveedor", "foto" } } o { "mensaje" } con código 4xx.
-- El cifrado/validación real de contraseñas va en PHP (password_hash / password_verify); el SHA-256 local es solo para la maqueta.
+El módulo **Pasajero** cubre las siguientes funcionalidades clave:
+
+- **Acceso y gestión de sesión:** Inicio de sesión con correo electrónico o cuenta de Google, registro de nuevos pasajeros y recuperación de contraseña.
+- **Panel de inicio:** Vista rápida de próximos arribos según la ubicación del usuario, buscador general y estado operativo de las líneas en tiempo real.
+- **Mapa interactivo:** Visualización geográfica de rutas, paradas cercanas y seguimiento de unidades sobre el mapa de la ciudad.
+- **Planificador de rutas:** Cálculo de trayectos desde un origen hasta un destino, contemplando caminatas iniciales, rutas directas y combinaciones con transbordo.
+- **Catálogo de rutas y horarios:** Consulta detallada de todas las líneas disponibles, sus paradas por sentido, primer y último camión, y frecuencias por turno (mañana, tarde y noche).
+- **Favoritos:** Guardado personalizado de líneas y paradas frecuentes para acceso inmediato.
+- **Reportes ciudadanos:** Canal para que los pasajeros envíen incidencias sobre unidades, paradas o servicio, generando un folio de seguimiento.
+
+
+## Enfoque metodológico
+
+El proyecto se gestionó bajo un marco híbrido **Scrumban**:
+
+- **Backlog del producto:** Definición de historias de usuario bajo criterios **INVEST**, priorizadas con **MoSCoW** y estimadas mediante **Planning Poker**.
+- **Flujo de trabajo:** Tablero Kanban con límites **WIP**, políticas explícitas y criterios de terminado (**Definition of Done**) verificados por funcionalidad.
+- **Entregas incrementales:** Desarrollo iterativo con seguimiento mediante métricas ágiles (*velocity*, *burndown* y *lead time*) y mejora continua en retrospectivas.
+
+
+## Tecnologías empleadas
+
+- **Frontend:** HTML5, CSS3 (diseño responsivo con modo claro/oscuro) y JavaScript (ES6+).
+- **Mapas e iconografía:** Leaflet.js y Lucide Icons.
+- **Arquitectura de datos:** Capa desacoplada preparada para consumo de servicios REST en PHP.
+
+## Equipo de desarrollo
+
+Universidad Autónoma de Sinaloa
+Metodologías Ágiles de Desarrollo de Sotfware
+**Ciclo 2026–2027**
+
+| Integrante | Rol |
+| :--- | :--- |
+| **Carolina**  | Scrum Master |
+| **Naomi**     | Product Owner |
+| **Carlos**    | Developer |
+| **Jesús**     | Developer |
