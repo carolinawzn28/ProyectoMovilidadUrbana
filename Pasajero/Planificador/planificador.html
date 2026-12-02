@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#262240">
+    <title>Planificador · Movilidad Urbana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../pasajero-theme.css">
+    <link rel="stylesheet" href="planificador.css">
+</head>
+<body data-page="planificador">
+    <div class="app-container">
+        <aside class="sidebar" aria-label="Navegación de pasajero">
+            <div class="sidebar-brand">
+                <a href="../Inicio/inicio.html" class="logo-container" aria-label="Movilidad Urbana · Inicio"><i data-lucide="bus"></i></a>
+                <a href="../Inicio/inicio.html" class="brand-text"><strong>Movilidad</strong><small>Urbana · Pasajero</small></a>
+            </div>
+
+            <nav class="nav-menu">
+                <span class="sidebar-section-label">Muévete</span>
+                <a href="../Inicio/inicio.html" class="nav-item">
+                    <i data-lucide="home"></i><span class="nav-label">Inicio</span>
+                </a>
+                <a href="../Mapa/Mapa.html" class="nav-item">
+                    <i data-lucide="map"></i><span class="nav-label">Mapa</span>
+                </a>
+                <a href="../Planificador/planificador.html" class="nav-item active" aria-current="page">
+                    <i data-lucide="navigation"></i><span class="nav-label">Planificador</span>
+                </a>
+                <a href="../Rutas/rutas.html" class="nav-item">
+                    <i data-lucide="git-merge"></i><span class="nav-label">Rutas</span>
+                </a>
+                <a href="../Horario/horario.html" class="nav-item">
+                    <i data-lucide="clock"></i><span class="nav-label">Horarios</span>
+                </a>
+                <span class="sidebar-section-label" style="margin-top:10px">Lo mío</span>
+                <a href="../Favoritos/favoritos.html" class="nav-item">
+                    <i data-lucide="star"></i><span class="nav-label">Favoritos</span><span class="nav-count" data-count="favs"></span>
+                </a>
+                <a href="../Reportes/reportes.html" class="nav-item">
+                    <i data-lucide="alert-circle"></i><span class="nav-label">Reportar</span><span class="nav-count" data-count="reportes"></span>
+                </a>
+            </nav>
+
+            <div>
+                <span class="sidebar-section-label">Mis líneas</span>
+                <div class="sidebar-lines" id="sidebarLines" style="margin-top:10px"></div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button type="button" class="nav-item" data-logout>
+                    <i data-lucide="log-out"></i><span class="nav-label">Cerrar sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <span class="context-pill"><span class="pulse-dot"></span> Los Mochis, Sin.</span>
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <span class="eyebrow">Planificador de viajes</span>
+                    <h1 class="page-title">¿A dónde vas?</h1>
+                    <p class="page-subtitle">Te sugerimos rutas directas y el tiempo estimado.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Cambiar tema claro/oscuro">
+                        <span class="toggle-mode light-label"><i data-lucide="sun"></i></span>
+                        <span class="toggle-mode dark-label"><i data-lucide="moon"></i></span>
+                    </button>
+
+                    <div class="dropdown-wrapper">
+                        <button type="button" class="icon-btn" id="bellBtn" data-dropdown="notificationDropdown" aria-label="Avisos del servicio">
+                            <i data-lucide="bell"></i>
+                            <span class="bell-badge" id="bellBadge" hidden>0</span>
+                        </button>
+                        <div class="dropdown-menu" id="notificationDropdown">
+                            <div class="dropdown-header">Avisos recientes <button type="button" class="link-btn" id="markReadBtn">Marcar como leídos</button></div>
+                            <div id="notificationList"></div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-wrapper">
+                        <button type="button" class="profile-trigger" data-dropdown="profileDropdown" aria-label="Menú de perfil">
+                            <span class="profile-info-text">
+                                <span class="profile-name" data-user-name>Pasajero</span>
+                                <span class="profile-role">Pasajero</span>
+                            </span>
+                            <span class="avatar" data-user-initials>P</span>
+                        </button>
+                        <div class="dropdown-menu" id="profileDropdown">
+                            <div class="dropdown-user">
+                                <strong data-user-name>Pasajero</strong>
+                                <span data-user-email></span>
+                            </div>
+                            <a href="../Favoritos/favoritos.html" class="dropdown-link"><i data-lucide="star"></i> Mis favoritos</a>
+                            <a href="../Reportes/reportes.html" class="dropdown-link"><i data-lucide="inbox"></i> Mis reportes</a>
+                            <button type="button" class="dropdown-link text-danger" data-logout><i data-lucide="log-out"></i> Cerrar sesión</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <form class="card planner-form" id="plannerForm" novalidate>
+                <div class="planner-od">
+                    <div class="form-field">
+                        <label for="origen"><i data-lucide="circle-dot"></i> Origen</label>
+                        <select id="origen" class="select" required></select>
+                        <span class="field-error" id="origenError"></span>
+                    </div>
+                    <button type="button" class="swap-btn" id="swapBtn" aria-label="Intercambiar origen y destino" title="Intercambiar">
+                        <i data-lucide="arrow-up-down"></i>
+                    </button>
+                    <div class="form-field">
+                        <label for="destino"><i data-lucide="map-pin"></i> Destino</label>
+                        <select id="destino" class="select" required></select>
+                        <span class="field-error" id="destinoError"></span>
+                    </div>
+                </div>
+                <div class="planner-when">
+                    <div class="segmented" id="whenTabs">
+                        <button type="button" class="active" data-when="now"><i data-lucide="zap"></i> Salir ahora</button>
+                        <button type="button" data-when="at"><i data-lucide="clock"></i> Elegir hora</button>
+                    </div>
+                    <input type="time" id="horaSalida" class="input input--time" aria-label="Hora de salida" hidden>
+                    <button type="submit" class="btn btn--primary" id="planBtn"><i data-lucide="route"></i> Buscar rutas</button>
+                </div>
+            </form>
+
+            <section aria-labelledby="resultsTitle">
+                <div class="section-head">
+                    <h2 id="resultsTitle"><i data-lucide="sparkles"></i> Opciones sugeridas</h2>
+                    <span class="text-muted" id="resultsMeta"></span>
+                </div>
+                <div class="stack" id="results" aria-live="polite">
+                    <div class="card empty-state">
+                        <i data-lucide="navigation"></i>
+                        <strong>Elige origen y destino</strong>
+                        <span>Puedes usar tu ubicación actual como punto de partida.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../pasajero-data.js"></script>
+    <script src="../pasajero-core.js"></script>
+    <script src="planificador.js"></script>
+</body>
+</html>

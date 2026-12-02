@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#262240">
+    <title>Inicio · Movilidad Urbana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../pasajero-theme.css">
+    <link rel="stylesheet" href="inicio.css">
+</head>
+<body data-page="inicio">
+    <div class="app-container">
+        <aside class="sidebar" aria-label="Navegación de pasajero">
+            <div class="sidebar-brand">
+                <a href="../Inicio/inicio.html" class="logo-container" aria-label="Movilidad Urbana · Inicio"><i data-lucide="bus"></i></a>
+                <a href="../Inicio/inicio.html" class="brand-text"><strong>Movilidad</strong><small>Urbana · Pasajero</small></a>
+            </div>
+
+            <nav class="nav-menu">
+                <span class="sidebar-section-label">Muévete</span>
+                <a href="../Inicio/inicio.html" class="nav-item active" aria-current="page">
+                    <i data-lucide="home"></i><span class="nav-label">Inicio</span>
+                </a>
+                <a href="../Mapa/Mapa.html" class="nav-item">
+                    <i data-lucide="map"></i><span class="nav-label">Mapa</span>
+                </a>
+                <a href="../Planificador/planificador.html" class="nav-item">
+                    <i data-lucide="navigation"></i><span class="nav-label">Planificador</span>
+                </a>
+                <a href="../Rutas/rutas.html" class="nav-item">
+                    <i data-lucide="git-merge"></i><span class="nav-label">Rutas</span>
+                </a>
+                <a href="../Horario/horario.html" class="nav-item">
+                    <i data-lucide="clock"></i><span class="nav-label">Horarios</span>
+                </a>
+                <span class="sidebar-section-label" style="margin-top:10px">Lo mío</span>
+                <a href="../Favoritos/favoritos.html" class="nav-item">
+                    <i data-lucide="star"></i><span class="nav-label">Favoritos</span><span class="nav-count" data-count="favs"></span>
+                </a>
+                <a href="../Reportes/reportes.html" class="nav-item">
+                    <i data-lucide="alert-circle"></i><span class="nav-label">Reportar</span><span class="nav-count" data-count="reportes"></span>
+                </a>
+            </nav>
+
+            <div>
+                <span class="sidebar-section-label">Mis rutas</span>
+                <div class="sidebar-lines" id="sidebarLines" style="margin-top:10px"></div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button type="button" class="nav-item" data-logout>
+                    <i data-lucide="log-out"></i><span class="nav-label">Cerrar sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <span class="context-pill"><span class="pulse-dot"></span>Los Mochis, Sin.</span>
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <span class="eyebrow">Panel principal</span>
+                    <h1 class="page-title">Tu viaje de hoy</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Cambiar tema claro/oscuro">
+                        <span class="toggle-mode light-label"><i data-lucide="sun"></i></span>
+                        <span class="toggle-mode dark-label"><i data-lucide="moon"></i></span>
+                    </button>
+
+                    <div class="dropdown-wrapper">
+                        <button type="button" class="icon-btn" id="bellBtn" data-dropdown="notificationDropdown" aria-label="Avisos del servicio">
+                            <i data-lucide="bell"></i>
+                            <span class="bell-badge" id="bellBadge" hidden>0</span>
+                        </button>
+                        <div class="dropdown-menu" id="notificationDropdown">
+                            <div class="dropdown-header">Avisos recientes <button type="button" class="link-btn" id="markReadBtn">Marcar como leídos</button></div>
+                            <div id="notificationList"></div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-wrapper">
+                        <button type="button" class="profile-trigger" data-dropdown="profileDropdown" aria-label="Menú de perfil">
+                            <span class="profile-info-text">
+                                <span class="profile-name" data-user-name>Pasajero</span>
+                                <span class="profile-role">Pasajero</span>
+                            </span>
+                            <span class="avatar" data-user-initials>P</span>
+                        </button>
+                        <div class="dropdown-menu" id="profileDropdown">
+                            <div class="dropdown-user">
+                                <strong data-user-name>Pasajero</strong>
+                                <span data-user-email></span>
+                            </div>
+                            <a href="../Favoritos/favoritos.html" class="dropdown-link"><i data-lucide="star"></i> Mis favoritos</a>
+                            <a href="../Reportes/reportes.html" class="dropdown-link"><i data-lucide="inbox"></i> Mis reportes</a>
+                            <button type="button" class="dropdown-link text-danger" data-logout><i data-lucide="log-out"></i> Cerrar sesión</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="home-row">
+                <section class="hero-card" aria-labelledby="heroTitle">
+                    <div class="hero-text">
+                        <h2 id="heroTitle"><span id="greeting">Hola</span>, <span data-user-first>pasajero</span></h2>
+                        <p id="heroSub">Te mostramos el próximo camión de tu parada.</p>
+                        <div class="hero-clock" id="heroClock" aria-live="off">--:--</div>
+                        <div class="home-search" role="search">
+                            <label class="search-field hero-search" for="homeSearch">
+                                <i data-lucide="search"></i>
+                                <input type="search" id="homeSearch" placeholder="Busca ruta, parada o colonia…" autocomplete="off" aria-controls="searchResults" aria-expanded="false">
+                                <kbd class="kbd">/</kbd>
+                            </label>
+                            <div class="search-results" id="searchResults" role="listbox" hidden></div>
+                        </div>
+                    </div>
+                    <svg class="hero-art" viewBox="0 0 320 180" role="img" aria-label="Ilustración de un camión urbano llegando a la parada">
+                    <ellipse class="art-shadow" cx="165" cy="164" rx="150" ry="10"/>
+                    <rect class="art-body" x="20" y="54" width="196" height="92" rx="20"/>
+                    <rect class="art-stripe" x="20" y="116" width="196" height="16"/>
+                    <rect class="art-window" x="38" y="70" width="34" height="32" rx="7"/>
+                    <rect class="art-window" x="80" y="70" width="34" height="32" rx="7"/>
+                    <rect class="art-window" x="122" y="70" width="34" height="32" rx="7"/>
+                    <rect class="art-door" x="166" y="70" width="32" height="62" rx="6"/>
+                    <line class="art-door-line" x1="182" y1="74" x2="182" y2="128"/>
+                    <rect class="art-sign" x="34" y="58" width="60" height="9" rx="4"/>
+                    <circle class="art-wheel" cx="62" cy="148" r="15"/><circle class="art-hub" cx="62" cy="148" r="6"/>
+                    <circle class="art-wheel" cx="174" cy="148" r="15"/><circle class="art-hub" cx="174" cy="148" r="6"/>
+                    <rect class="art-light" x="208" y="122" width="8" height="10" rx="3"/>
+                    <rect class="art-pole" x="262" y="40" width="5" height="124" rx="2"/>
+                    <circle class="art-stop" cx="264.5" cy="36" r="17"/>
+                    <rect class="art-stop-mark" x="256" y="31" width="17" height="10" rx="3"/>
+                    <circle class="art-skin" cx="290" cy="88" r="10"/>
+                    <path class="art-hair" d="M280 86a10 10 0 0 1 20-2c-4-4-12-5-20 2z"/>
+                    <rect class="art-pack" x="296" y="102" width="12" height="26" rx="5"/>
+                    <rect class="art-shirt" x="279" y="99" width="22" height="36" rx="9"/>
+                    <rect class="art-legs" x="281" y="132" width="7" height="30" rx="3"/>
+                    <rect class="art-legs" x="292" y="132" width="7" height="30" rx="3"/>
+                    <rect class="art-phone" x="272" y="110" width="8" height="12" rx="2"/>
+                </svg>
+                </section>
+
+                <a class="service-card" href="../Rutas/rutas.html" aria-labelledby="serviceLabel">
+                    <div class="service-card__top">
+                        <span class="service-icon"><i data-lucide="bus-front"></i></span>
+                        <strong class="service-ratio" id="serviceRatio">–/–</strong>
+                    </div>
+                    <strong class="service-label" id="serviceLabel">Líneas operando</strong>
+                    <small id="serviceDate">Los Mochis</small>
+                </a>
+            </div>
+
+            <div class="home-columns">
+                <section class="zone" aria-labelledby="arrivalsTitle">
+                    <h2 class="zone__title" id="arrivalsTitle">Próximos camiones <span class="nav-count" id="arrivalsCount"></span></h2>
+                    <div class="zone__body">
+                        <div class="stop-picker">
+                            <i data-lucide="map-pin"></i>
+                            <select id="stopSelect" class="select" aria-label="Tu parada"></select>
+                        </div>
+                        <div class="stack" id="arrivalsList" role="listbox" aria-label="Próximas llegadas"></div>
+                        <a class="slot-placeholder" href="../Favoritos/favoritos.html?tab=paradas"><i data-lucide="plus"></i> Guarda otra parada favorita</a>
+                        <button type="button" class="btn btn--outline btn--block" id="locateBtn"><i data-lucide="locate-fixed"></i> Usar parada más cercana</button>
+                    </div>
+                </section>
+
+                <section class="zone" aria-labelledby="detailTitle">
+                    <h2 class="zone__title" id="detailTitle">Detalle del viaje</h2>
+                    <div class="zone__body trip-detail" id="tripDetail" aria-live="polite"></div>
+                </section>
+
+                <section class="zone" aria-labelledby="ringTitle">
+                    <h2 class="zone__title" id="ringTitle">Llegada</h2>
+                    <div class="zone__body arrival-card" id="arrivalCard"></div>
+                    <svg class="side-art" viewBox="0 0 220 170" role="img" aria-label="Ilustración de una parada de camión">
+                    <ellipse class="art-shadow" cx="110" cy="160" rx="96" ry="8"/>
+                    <rect class="art-roof" x="30" y="30" width="130" height="14" rx="7"/>
+                    <rect class="art-post" x="40" y="44" width="6" height="114" rx="3"/>
+                    <rect class="art-post" x="144" y="44" width="6" height="114" rx="3"/>
+                    <rect class="art-glass" x="50" y="50" width="88" height="62" rx="8"/>
+                    <rect class="art-route" x="60" y="60" width="40" height="7" rx="3"/>
+                    <rect class="art-route-2" x="60" y="73" width="62" height="6" rx="3"/>
+                    <rect class="art-route-2" x="60" y="85" width="50" height="6" rx="3"/>
+                    <rect class="art-bench" x="56" y="122" width="78" height="9" rx="4"/>
+                    <rect class="art-post" x="64" y="131" width="5" height="27" rx="2"/>
+                    <rect class="art-post" x="121" y="131" width="5" height="27" rx="2"/>
+                    <rect class="art-pole" x="182" y="54" width="5" height="104" rx="2"/>
+                    <circle class="art-stop" cx="184.5" cy="48" r="15"/>
+                    <rect class="art-stop-mark" x="177" y="43" width="15" height="9" rx="3"/>
+                    <path class="art-leaf" d="M14 158c0-22 8-34 18-40-2 14-4 26-8 40z"/>
+                    <path class="art-leaf-2" d="M20 158c2-16 10-26 22-28-6 10-10 18-14 28z"/>
+                </svg>
+                    <a class="link-more side-link" href="../Reportes/reportes.html"><i data-lucide="alert-circle"></i> ¿Algo salió mal? Reporta</a>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="../pasajero-data.js"></script>
+    <script src="../pasajero-core.js"></script>
+    <script src="inicio.js"></script>
+</body>
+</html>
