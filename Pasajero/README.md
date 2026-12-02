@@ -38,9 +38,9 @@ El proyecto se gestionó bajo un marco híbrido **Scrumban**:
 
 ## Equipo de desarrollo
 
-Universidad Autónoma de Sinaloa
-Metodologías Ágiles de Desarrollo de Sotfware
-**Ciclo 2026–2027**
+- Universidad Autónoma de Sinaloa
+- Metodologías Ágiles de Desarrollo de Sotfware
+- **Ciclo 2026–2027**
 
 | Integrante | Rol |
 | :--- | :--- |
