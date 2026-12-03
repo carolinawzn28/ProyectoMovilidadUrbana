@@ -39,6 +39,9 @@ El proyecto se gestionó bajo un marco híbrido **Scrumban**:
 ## Enlace Documentación Proyecto Movilidad Urbana
 [Ver documento PDF](Pasajero/MetodoligaAgilesProyecto.pdf)
 
+## Enlace video Proyecto Movilidad Urbana
+- [Ver video de presentación (Google Drive)](https://drive.google.com/drive/folders/1FFWWpsqwU0ZAjFSUXcm5sywd45Kkhw-y?usp=sharing)
+  
 
 ## Equipo de desarrollo
 
