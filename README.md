@@ -36,6 +36,10 @@ El proyecto se gestionó bajo un marco híbrido **Scrumban**:
 - **Mapas e iconografía:** Leaflet.js y Lucide Icons.
 - **Arquitectura de datos:** Capa desacoplada preparada para consumo de servicios REST en PHP.
 
+## Enlace Documentación Proyecto Movilidad Urbana
+[Ver documento PDF](Pasajero/MetodoligaAgilesProyecto.pdf)
+
+
 ## Equipo de desarrollo
 
 - Universidad Autónoma de Sinaloa
